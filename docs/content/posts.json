@@ -1,0 +1,14 @@
+{
+  "posts": [
+    {
+      "slug": "rebuilt-the-site",
+      "title": "Rebuilt the site from scratch",
+      "date": "2026-11-29",
+      "project": "personal-site",
+      "summary": "Dropped the old class pages and turned this into a real portfolio with a devlog.",
+      "commit": "",
+      "draft": false,
+      "body": "The old version of this site was mostly a class assignment. This one is meant to stick around.\n\n## What changed\n\n- Projects now hang off a tree, one branch per project.\n- Every push worth talking about gets an update like this one, tagged with its project and commit.\n- The page-sliding transitions from the first version are still here, just smoother.\n\n## How I post\n\nThere's a private admin page that talks to the GitHub API. When I hit publish, it commits the update to this repo and GitHub Pages redeploys. No server, no database, and nobody without my token can post.\n\nNext up: adding the rest of my projects."
+    }
+  ]
+}
