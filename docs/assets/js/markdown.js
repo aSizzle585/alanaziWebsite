@@ -1,8 +1,6 @@
-// A small, safe Markdown renderer for posts and project write-ups.
-// All text is HTML-escaped first, so content can never inject markup or scripts.
-// Supports: headings, paragraphs (single newlines become line breaks), **bold**,
-// *italic*, ~~strike~~, `code`, fenced code blocks, links, images, bare URLs,
-// lists (nested), blockquotes and horizontal rules.
+// small markdown renderer for content.md
+// escapes all html first so nothing in the content can inject tags or scripts
+// handles headings, paragraphs, bold/italic/strike, code, links, images, lists, quotes, hr
 
 import { esc } from "./util.js";
 
@@ -52,7 +50,7 @@ function blocks(lines, opts) {
 
     m = line.match(HEADING);
     if (m) {
-      // The page title is the h1, so "#" and "##" both become h2.
+      // # and ## both become h2 since the page already has an h1
       const level = Math.min(4, Math.max(2, m[1].length));
       out.push(`<h${level}>${inline(m[2], opts)}</h${level}>`);
       i++;
@@ -139,7 +137,7 @@ function list(lines, start, opts) {
     if (!loose) html = html.replace(/^<p>([\s\S]*?)<\/p>/, "$1");
     items.push(`<li>${html}</li>`);
 
-    // A single blank line between two items keeps the list going.
+    // one blank line between items still counts as the same list
     const next = lines[i + 1];
     if (i < lines.length && !lines[i].trim() && next && re.test(next) && Math.abs(indentOf(next) - base) <= 1) i++;
   }
@@ -149,10 +147,10 @@ function list(lines, start, opts) {
   return { html: `<${tag}${attr}>${items.join("")}</${tag}>`, next: i };
 }
 
-// --- inline ---------------------------------------------------------------
+// ---- inline formatting ----
 
 function safeUrl(raw, opts) {
-  // Browsers ignore whitespace/control characters in URLs, so strip them before checking the scheme.
+  // browsers ignore whitespace/control chars in urls (java	script:), so strip them before checking
   const url = raw.replace(/[\u0000- \u007f]/g, "");
   const scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
   if (scheme && !/^(https?|mailto)$/i.test(scheme[1])) return null;
@@ -163,13 +161,13 @@ function inline(text, opts) {
   const tokens = [];
   const keep = (html) => `\u0000${tokens.push(html) - 1}\u0000`;
 
-  // 1. Code spans are taken out first so nothing inside them is formatted.
+  // 1. pull out `code` first so nothing inside it gets formatted
   let s = text.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_, __, code) => keep(`<code>${esc(code.trim())}</code>`));
 
-  // 2. Escape everything else.
+  // 2. escape the rest
   s = esc(s);
 
-  // 3. Images, then links (so an image can sit inside a link).
+  // 3. images, then links (so an image can be inside a link)
   s = s.replace(/!\[([^\]]*)\]\(\s*([^)\s]+)\s*\)/g, (_, alt, src) => {
     const url = safeUrl(src, opts);
     return url ? keep(`<img src="${url}" alt="${alt}" loading="lazy">`) : alt;
@@ -181,7 +179,7 @@ function inline(text, opts) {
     return keep(`<a href="${url}"${external}>${emphasis(label)}</a>`);
   });
 
-  // 4. Bare URLs.
+  // 4. plain urls
   s = s.replace(/\bhttps?:\/\/[^\s<\u0000]+/gi, (match) => {
     let url = match;
     let tail = "";
@@ -194,10 +192,10 @@ function inline(text, opts) {
     return keep(`<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`) + tail;
   });
 
-  // 5. Bold / italic / strike, then line breaks.
+  // 5. bold/italic/strike + line breaks
   s = emphasis(s).replace(/\n/g, "<br>");
 
-  // 6. Put the protected pieces back (they can nest, so repeat).
+  // 6. put the saved pieces back (they can be nested so loop)
   for (let n = 0; n < 5 && s.includes("\u0000"); n++) s = s.replace(/\u0000(\d+)\u0000/g, (_, k) => tokens[k]);
   return s;
 }

@@ -1,6 +1,6 @@
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
-/** Escape text for safe use inside HTML (content or quoted attributes). */
+// escape text before putting it in html
 export const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 export function slugify(text) {
@@ -8,13 +8,13 @@ export function slugify(text) {
     String(text ?? "")
       .toLowerCase()
       .normalize("NFKD")
-      .replace(/[̀-ͯ]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "") || "section"
   );
 }
 
-/** Allow http(s) links, mailto: links and plain relative paths like "resume.pdf". */
+// only allow http(s), mailto, or simple relative paths like resume.pdf
 export function safeHref(url) {
   const u = String(url ?? "").trim();
   if (/^(https?:\/\/|mailto:)[^\s"'<>]+$/i.test(u)) return u;

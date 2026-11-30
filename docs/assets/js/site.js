@@ -1,5 +1,4 @@
-// Builds the whole page from content.md. See the comment at the top of that file
-// for the format. Edit content.md to change the site; this file rarely needs to change.
+// builds the page from content.md (format is explained at the top of that file)
 
 import { renderMarkdown } from "./markdown.js";
 import { esc, safeHref, slugify } from "./util.js";
@@ -13,7 +12,7 @@ const footEl = document.querySelector("[data-foot]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let siteName = document.title;
 
-// --- reading content.md ------------------------------------------------------
+// ---- parsing content.md ----
 
 const INFO_KEYS = ["nickname", "tagline", "email", "github", "linkedin", "resume"];
 const BLOCK_START = /^\s*([-*+]\s|\d+[.)]\s|>|#|!\[|```|~~~)/;
@@ -75,7 +74,7 @@ export function parseContent(source) {
   return site;
 }
 
-/** The short line right under a ### heading is its details line (dates, place, tools). */
+// the short line right under a ### is the details line (dates, place, tools)
 function splitDetails(lines) {
   const i = lines.findIndex((l) => l.trim());
   if (i < 0) return { details: "", body: "" };
@@ -86,7 +85,7 @@ function splitDetails(lines) {
     : { details: "", body: lines.join("\n") };
 }
 
-/** "Purdue · West Lafayette · June 2025 – Present" -> date on the right, the rest as details. */
+// pull the date out of a details line so it can sit on the right
 function splitDate(text) {
   const parts = text.split(/\s+[·|•]\s+/).map((p) => p.trim()).filter(Boolean);
   const at = parts.findIndex((p) => HAS_DATE.test(p));
@@ -97,7 +96,7 @@ function splitDate(text) {
 const inline = (text) => renderMarkdown(text).replace(/^<p>([\s\S]*)<\/p>$/, "$1");
 const prose = (text, cls = "prose") => (text.trim() ? `<div class="${cls}">${renderMarkdown(text)}</div>` : "");
 
-// --- building the page -------------------------------------------------------
+// ---- building the html ----
 
 function hero(site) {
   const { nickname, tagline, email, github, linkedin, resume } = site.info;
@@ -179,7 +178,7 @@ function projectCard(entry) {
     </article>`;
 }
 
-// Blog posts, collected while the page is built so a post can open on its own (#post/<slug>).
+// blog posts get saved here so each one can open on its own (#post/slug)
 const blog = { posts: [], sectionId: "" };
 
 const plainText = (md) =>
@@ -190,10 +189,10 @@ const plainText = (md) =>
 
 function postItem(entry) {
   const { details, body } = splitDetails(entry.lines);
-  // A title that is itself a link, "### [Title](https://...)", points to a post on another site.
+  // if the title is a link (### [Title](url)) it goes to that site instead
   const external = entry.title.match(/^\[([^\]]+)\]\(\s*([^)\s]+)\s*\)$/);
   const title = external ? external[1] : entry.title;
-  // Preview: the first paragraph of the post.
+  // first paragraph = preview text
   const firstParagraph = [];
   for (const line of body.split("\n")) {
     if (!line.trim() || BLOCK_START.test(line)) {
@@ -203,7 +202,7 @@ function postItem(entry) {
     firstParagraph.push(line.trim());
   }
   const summary = plainText(firstParagraph.join(" ")).replace(/\s+/g, " ").slice(0, 160);
-  // "Jan 11, 2026 | A subtitle": the date goes on the left, the rest is the subtitle.
+  // "Jan 11, 2026 | subtitle" -> date on the left, the rest is the subtitle
   const { date, rest } = splitDate(details);
   const subtitle = rest.join(" · ");
 
@@ -238,7 +237,7 @@ function postItem(entry) {
     </li>`;
 }
 
-/** "- **Languages:** Python, C, C++" becomes a labelled row of chips. */
+// "- **Languages:** Python, C" -> label + row of chips (only used if there's a Skills section)
 function skills(text) {
   const rows = [];
   const other = [];
@@ -307,7 +306,7 @@ function render(site, modified) {
     ${updated && !Number.isNaN(updated.getTime()) ? `<span>updated ${esc(updated.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}</span>` : ""}`;
 }
 
-// --- scrolling: highlight the current section, fade things in ----------------
+// ---- scroll stuff: menu highlight + fade in ----
 
 function trackScroll() {
   const links = [...navEl.querySelectorAll("a")];
@@ -318,7 +317,7 @@ function trackScroll() {
     bar.classList.toggle("scrolled", scrollY > 8);
     let current = null;
     if (postOpen()) {
-      current = blog.sectionId; // reading a post counts as being in the blog
+      current = blog.sectionId; // keep Blog highlighted while reading a post
     } else {
       const line = scrollY + innerHeight * 0.35;
       for (const s of sections) if (s.offsetTop <= line) current = s.id;
@@ -329,7 +328,7 @@ function trackScroll() {
     for (const a of links) {
       if (a.dataset.section === current) {
         a.setAttribute("aria-current", "location");
-        // On phones the menu scrolls sideways; keep the active link in view.
+        // the menu scrolls sideways on phones, keep the active link visible
         navEl.scrollTo({ left: a.offsetLeft - navEl.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
       } else {
         a.removeAttribute("aria-current");
@@ -374,7 +373,7 @@ function revealOnScroll() {
   items.forEach((el) => io.observe(el));
 }
 
-// --- start ---------------------------------------------------------------------
+// ---- start ----
 
 async function start() {
   try {
@@ -401,7 +400,7 @@ async function start() {
   });
 }
 
-// --- a single blog post (#post/<slug>) vs. the main page ------------------------
+// ---- blog post view vs main page ----
 
 let refreshMenu = () => {};
 const postOpen = () => mainEl.querySelector("[data-post]")?.hidden === false;
@@ -439,12 +438,12 @@ function route({ firstLoad = false } = {}) {
     }
   }
 
-  // Back to the main page.
+  // otherwise show the main page
   home.hidden = false;
   view.hidden = true;
   document.title = siteName;
   refreshMenu();
-  // The page is built (or re-shown) after the browser's own jump, so scroll to #section by hand.
+  // the browser tries to jump to #section before the page exists, so do it manually
   if (firstLoad || wasPost) {
     const target = hash && document.getElementById(hash);
     if (target) target.scrollIntoView({ behavior: "instant" });

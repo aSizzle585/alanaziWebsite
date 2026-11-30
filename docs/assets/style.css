@@ -1,6 +1,4 @@
-/* ---------------------------------------------------------------------------
-   Colors and fonts. Change these to restyle the whole site.
-   --------------------------------------------------------------------------- */
+/* colors + fonts */
 :root {
   color-scheme: dark;
 
@@ -25,7 +23,7 @@
   --width: 760px;
 }
 
-/* --- base ----------------------------------------------------------------- */
+/* base */
 
 *,
 *::before,
@@ -36,7 +34,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px; /* room for the sticky menu when jumping to a section */
+  scroll-padding-top: 88px; /* so sections don't end up under the sticky menu */
 }
 
 body {
@@ -50,7 +48,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Faint dot grid behind the top of the page. */
+/* dot grid behind the top */
 body::before {
   content: "";
   position: fixed;
@@ -104,7 +102,7 @@ img {
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* --- top menu ----------------------------------------------------------- */
+/* top menu */
 
 .bar {
   position: sticky;
@@ -191,7 +189,7 @@ img {
   }
 }
 
-/* --- page column -------------------------------------------------------- */
+/* main column */
 
 .page {
   width: 100%;
@@ -201,7 +199,7 @@ img {
   padding-inline: clamp(20px, 5vw, 32px);
 }
 
-/* --- top of the page: name and links ------------------------------------ */
+/* hero (name + links) */
 
 .hero {
   display: flex;
@@ -247,7 +245,7 @@ img {
 }
 .name span {
   display: inline-block;
-  padding-bottom: 0.08em; /* keeps descenders inside the gradient */
+  padding-bottom: 0.08em; /* stops letters like g/j getting cut off by the gradient */
   background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -313,7 +311,7 @@ img {
   border-color: var(--blue-100);
 }
 
-/* --- sections ----------------------------------------------------------- */
+/* sections */
 
 .section {
   padding-top: clamp(56px, 9vh, 88px);
@@ -358,7 +356,7 @@ img {
   color: var(--accent);
 }
 
-/* Experience / education: a simple timeline (a nod to the old portfolio tree). */
+/* experience + education timeline (kinda like my old portfolio tree) */
 .timeline {
   position: relative;
   list-style: none;
@@ -402,7 +400,7 @@ img {
   margin-top: 10px;
 }
 
-/* Projects: cards. */
+/* project cards */
 .cards {
   display: grid;
   gap: 16px;
@@ -439,7 +437,7 @@ img {
   color: var(--muted);
 }
 
-/* Notes under a project (#### in content.md). */
+/* project notes (#### in content.md) */
 .notes {
   margin-top: 16px;
   padding-top: 12px;
@@ -480,7 +478,7 @@ img {
   margin-top: 6px;
 }
 
-/* Blog: a list of links; each opens the full post (or another site). */
+/* blog list */
 .post-list {
   list-style: none;
   margin: 0;
@@ -537,7 +535,7 @@ img {
   }
 }
 
-/* A single post, opened from the blog list. */
+/* single blog post */
 .post-page {
   padding-top: clamp(32px, 7vh, 72px);
   animation: rise 0.5s var(--ease-out) both;
@@ -583,7 +581,7 @@ img {
   line-height: 1.75;
 }
 
-/* Skills: a label and a row of chips per line. */
+/* skills rows (if I add a skills section back) */
 .skills {
   display: grid;
   gap: 14px;
@@ -613,7 +611,7 @@ img {
   text-align: center;
 }
 
-/* --- text written in content.md ----------------------------------------- */
+/* markdown text */
 
 .prose {
   color: #cfd5df;
@@ -689,7 +687,7 @@ img {
   color: var(--muted);
 }
 
-/* --- footer ------------------------------------------------------------- */
+/* footer */
 
 .foot {
   display: flex;
@@ -713,7 +711,7 @@ img {
   }
 }
 
-/* --- fade in while scrolling -------------------------------------------- */
+/* fade in on scroll */
 
 .js .reveal {
   opacity: 0;

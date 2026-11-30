@@ -1,28 +1,19 @@
 <!--
-  THIS FILE IS THE WHOLE WEBSITE.
+  notes to self:
+  this file is the whole site. edit it (pencil icon on GitHub, or in VS Code and push)
+  and the live site updates about a minute later.
 
-  To change the site: edit this file and commit. On GitHub, open this file,
-  click the pencil icon, make your changes, then press "Commit changes".
-  The live site updates about a minute later.
+    # Name               big name at the top
+    key: value           stuff under the name, leave it empty to hide it
+    ## Section           new section + a link in the top menu
+    ### Entry            a job / project / blog post
+    line under ###       details line. dates go on the right, split pieces with · or |
+                         (on blog posts whatever comes after the date is the subtitle)
+    everything else      normal markdown: paragraphs, - bullets, **bold**, [links](https://...)
+    #### Note            note under a project, opens when clicked (good for commit write-ups)
 
-  How the page is built from this file:
-
-    # Your Name              the big name at the top
-    key: value               details under your name (leave a value empty to hide it)
-    ## Section               a section of the page, plus a link in the top menu
-    ### Entry                a job, project, blog post, ...
-    (line right under ###)   the small details line. Put dates anywhere in it and they
-                             line up on the right. Separate pieces with " · " or " | "
-                             (on a blog post, anything after the date becomes a subtitle)
-    everything else          normal text: paragraphs, "- " bullet points, **bold**,
-                             [link text](https://...)
-    #### Note                inside a project: a note that opens when clicked
-                             (great for "what I did in this commit" write-ups)
-
-  Images: put the file in the docs/images folder, then write
-    ![what the image shows](images/your-file.png)
-
-  Anything between these comment markers is hidden from the site.
+  images go in docs/images -> ![description](images/file.png)
+  anything inside these comment markers doesn't show up on the site
 -->
 
 # Abdulaziz Alanazi
@@ -77,7 +68,7 @@ Python · OpenAI / Anthropic APIs · OBS · ffmpeg · 2026 – Present
 - Multimodal LLMs behind a swappable provider interface (OpenAI by default, Anthropic optional), with a dry-run mode that counts tokens before any API call.
 - Built for privacy and anti-cheat compliance: never touches the game process, analyzes only after the match, and anonymizes other players in everything sent to the AI.
 
-<!-- Notes for this project go here, newest first. Remove the comment markers around an example to use it:
+<!-- project notes go here, newest first. example:
 
 #### Dec 1, 2026 · Clip export
 What I changed in this commit, why, and what I learned.
@@ -112,15 +103,14 @@ B.S. in Computer Engineering · West Lafayette, IN · Expected May 2029
 
 ## Blog
 
-<!-- Your posts go here, newest first. Each one shows up as a link; clicking it opens the full post.
-     Copy this example, remove the comment markers, and fill it in:
+<!-- posts go here, newest first. each one shows up as a link that opens the full post. template:
 
 ### Title of your post
 Dec 1, 2026 | Optional subtitle that shows under the title
 
 Write whatever you want here: paragraphs, - bullet points, **bold**, [links](https://...), images.
 
-     If the post lives on another site (LinkedIn, Medium, ...), make the title a link instead:
+     for a post on another site (LinkedIn etc), make the title a link:
 
 ### [Title of your post](https://www.linkedin.com/...)
 Dec 1, 2026
