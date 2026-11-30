@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="intro">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,11 +8,11 @@
       content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <title>Abdulaziz Alanazi</title>
-    <meta name="description" content="Abdulaziz (Aziz) Alanazi. Computer Engineering at Purdue. Projects, and a running log of what I'm building." />
+    <meta name="description" content="Abdulaziz (Aziz) Alanazi. Computer Engineering at Purdue: embedded systems, VR and software projects." />
     <meta name="theme-color" content="#050608" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Abdulaziz Alanazi" />
-    <meta property="og:description" content="Computer Engineering at Purdue. Projects, and a running log of what I'm building." />
+    <meta property="og:description" content="Computer Engineering at Purdue: embedded systems, VR and software projects." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,72 +20,23 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap"
     />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/style.css" />
     <script type="module" src="assets/js/site.js"></script>
   </head>
 
+  <!-- Everything on this page comes from content.md. Edit that file, not this one. -->
   <body>
     <header class="bar">
-      <a class="mark" href="#/" aria-label="Home">A</a>
-      <nav aria-label="Main">
-        <a href="#/projects" data-nav="projects">Projects</a>
-        <a href="#/updates" data-nav="updates">Updates</a>
-      </nav>
+      <a class="mark" href="#top" aria-label="Back to top">A</a>
+      <nav class="nav" data-nav aria-label="Sections"></nav>
     </header>
 
-    <main class="stage" data-stage>
-      <!-- Home. Edit your intro and about text here. -->
-      <section class="view" data-view="home">
-        <div class="view-inner home">
-          <div class="hero">
-            <div class="glow" aria-hidden="true"></div>
-            <p class="kicker">hi, i go by <b>aziz</b></p>
-            <h1 class="name" tabindex="-1"><span>Abdulaziz</span> <span>Alanazi</span></h1>
-            <div class="underline" aria-hidden="true"></div>
-            <p class="lede">
-              Computer Engineering at <strong>Purdue</strong>. I build web apps people actually enjoy using, and I'm
-              obsessed with <strong>virtual reality</strong>.
-            </p>
-            <div class="cta">
-              <a class="btn primary" href="#/projects">Projects <span class="arrow">→</span></a>
-              <a class="btn" href="#/updates">Updates <span class="arrow">→</span></a>
-              <a class="btn" href="https://github.com/aSizzle585" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-            <a class="latest" data-latest hidden></a>
-          </div>
+    <main class="page" data-main></main>
 
-          <section class="about reveal" aria-label="About">
-            <div class="about-card">
-              <p class="path">~/about</p>
-              <p>
-                My time doing <strong>bioinformatics</strong> research at <strong>KAUST</strong> taught me to love the
-                data side of things, but my heart really beats for <strong>immersive tech</strong>: those moments when
-                you put on a headset and everything else just… melts away.
-              </p>
-              <p>
-                When I'm not coding or sketching UI ideas, I'm dreaming about <strong>startups</strong>: reading founder
-                stories, imagining the next breakthrough, and geeking out over everything I learn about
-                <strong>venture capital</strong>.
-              </p>
-              <p>
-                I'm also super curious about how <strong>AI</strong> and <strong>robotics</strong> might team up with VR
-                to create the future of interactive experiences. Always tinkering, always learning.
-              </p>
-              <dl class="facts">
-                <div><dt>studying</dt><dd>Computer Engineering · Purdue University</dd></div>
-                <div><dt>previously</dt><dd>Bioinformatics research · KAUST</dd></div>
-                <div><dt>into</dt><dd>VR · web apps · AI × robotics · startups</dd></div>
-                <div><dt>elsewhere</dt><dd><a href="https://github.com/aSizzle585" target="_blank" rel="noopener">github ↗</a></dd></div>
-              </dl>
-            </div>
-          </section>
-        </div>
-      </section>
-    </main>
+    <footer class="foot" data-foot></footer>
 
     <noscript>
-      <p class="noscript mono">Turn on JavaScript to see projects and updates.</p>
+      <p class="page">This site needs JavaScript to show its content. You can read it directly in <a href="content.md">content.md</a>.</p>
     </noscript>
   </body>
 </html>
